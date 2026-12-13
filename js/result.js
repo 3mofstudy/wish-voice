@@ -356,17 +356,23 @@
           return r.json();
         })
         .then(function (res) {
-          if (!res.ok) throw new Error(res.error || "送出失敗");
+          if (!res.ok) {
+            var err = new Error(res.error || "送出失敗");
+            // 後端防濫用規則（待付款筆數上限、今日額滿、無法受理）會帶 code 與給客人看的中文說明。
+            if (res.code && res.error) err.userMessage = res.error;
+            throw err;
+          }
           order.submitted = true;
           confirmed();
         })
-        .catch(function () {
+        .catch(function (err) {
           confirming = false;
           confirmBtn.disabled = false;
           confirmBtn.textContent = "確定";
           emailInput.readOnly = false;
           lineInput.readOnly = false;
-          $("confirm-err").textContent = "訂單未送出，請稍後再試，或透過「聯繫我們」詢問。";
+          $("confirm-err").textContent =
+            (err && err.userMessage) || "訂單未送出，請稍後再試，或透過「聯繫我們」詢問。";
           $("confirm-err").classList.add("show");
         });
     });

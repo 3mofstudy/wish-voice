@@ -67,6 +67,7 @@
           if (!res.ok) {
             var err = new Error("送出失敗");
             err.notFound = !!res.notFound;
+            if (res.code && res.error) err.userMessage = res.error;
             throw err;
           }
           if (saved && saved.orderNo === orderNo) {
@@ -82,7 +83,9 @@
           sending = false;
           btn.disabled = false;
           btn.textContent = "我已完成付款";
-          $("report-err").textContent = err && err.notFound
+          $("report-err").textContent = err && err.userMessage
+            ? err.userMessage
+            : err && err.notFound
             ? "找不到這筆待付款訂單，可能已確認付款，或訂單編號有誤；請透過「聯繫我們」詢問。"
             : "付款回報未送出，請稍後再試，或透過「聯繫我們」提供付款資訊。";
           $("report-err").classList.add("show");
