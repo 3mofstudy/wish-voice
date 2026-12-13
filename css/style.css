@@ -225,19 +225,6 @@ select {
   font-size: 23px;
   line-height: 1;
 }
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-  padding-block: 5px;
-}
-.text-link:hover {
-  color: var(--accent-deep);
-}
 .hero-notes {
   display: flex;
   list-style: none;
@@ -321,10 +308,6 @@ select {
   transform: rotate(-3deg);
   box-shadow: 3px 3px 0 var(--ink);
 }
-.home-intro {
-  padding-block: 38px 54px;
-  border-top: 1px dashed #2b2f4a50;
-}
 .section-heading {
   display: flex;
   flex-wrap: wrap;
@@ -344,52 +327,6 @@ select {
   margin: 0;
   font-size: 26px;
   line-height: 1.5;
-}
-.feature-grid {
-  display: grid;
-  gap: 20px;
-}
-.feature-card {
-  position: relative;
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  padding: 28px;
-  box-shadow: var(--shadow);
-}
-.feature-card h3 {
-  font-size: 19px;
-  margin: 15px 0 9px;
-}
-.feature-card p {
-  color: var(--muted);
-  margin: 0;
-  font-size: 14px;
-}
-.feature-icon {
-  display: block;
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  padding: 7px;
-  overflow: visible;
-}
-.feature-mint .feature-icon {
-  background: var(--mint);
-}
-.feature-yellow .feature-icon {
-  background: var(--gold);
-}
-.feature-lavender .feature-icon {
-  background: var(--lavender);
-}
-.feature-number {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  color: #7e8092;
-  font-size: 12px;
-  letter-spacing: 2px;
 }
 /* 內頁 */
 main.container {
@@ -1448,19 +1385,8 @@ body[data-page="contact"] main.container {
   .hero-cta {
     padding-inline: 20px;
   }
-  .home-intro {
-    padding-top: 48px;
-    padding-bottom: 66px;
-  }
   .section-heading h2 {
     font-size: 31px;
-  }
-  .feature-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-  .feature-card {
-    padding: 27px 23px;
   }
   main.container {
     padding-top: 52px;
@@ -1562,9 +1488,6 @@ body[data-page="contact"] main.container {
   }
   .hero-actions {
     gap: 24px;
-  }
-  .feature-card {
-    padding: 30px;
   }
   .art-caption {
     font-size: 13px;
