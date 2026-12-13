@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<!-- 心願有聲標誌：對話框裡的愛心（說出口的心願）＋右側聲波 -->
+<path d="M11 10h25a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H22l-9 9v-9h-2a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z" fill="#2b2f4a" transform="translate(3 2)"/>
+<path d="M11 10h25a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H22l-9 9v-9h-2a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8Z" fill="#fffefa" stroke="#2b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M13 25c0-7 9-8 11-2 2-6 11-5 11 2 0 6-11 12-11 12S13 31 13 25Z" fill="#ff8895" stroke="#2b2f4a" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M52 20.5c2.6 3.2 2.6 8.8 0 12" stroke="#2b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M57.5 15.5c5 5.6 5 16.4 0 22" stroke="#5fbfa0" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M55 3v6M52 6h6" stroke="#2b2f4a" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

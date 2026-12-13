@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>付款回報｜心願有聲</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="images/wish-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="config.js"></script>
+    <script src="js/common.js"></script>
+  </head>
+  <body data-page="report">
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container">
+      <h1>付款回報</h1>
+      <p>完成付款後，請在這裡告訴我們付款資訊，方便我們核對。</p>
+
+      <form class="card" id="report-form" novalidate>
+        <label class="label required" for="order-no">訂單編號</label>
+        <input
+          type="text"
+          id="order-no"
+          maxlength="40"
+          autocomplete="off"
+          placeholder="例如：YZ202612131004363"
+        />
+        <p class="hint" id="order-hint">從付款提醒信的連結打開時，會自動帶入訂單編號。</p>
+        <p class="error" id="err-order">請填寫正確的訂單編號（YZ 開頭）。</p>
+
+        <label class="label" for="last5" style="margin-top: 16px">轉帳帳號末五碼（銀行轉帳）</label>
+        <input type="text" id="last5" inputmode="numeric" maxlength="5" placeholder="例如：12345" autocomplete="off" />
+
+        <label class="label" for="jkopay-payer" style="margin-top: 16px">街口暱稱或帳號（街口好友轉帳）</label>
+        <input
+          type="text"
+          id="jkopay-payer"
+          maxlength="50"
+          autocomplete="off"
+          placeholder="請提供付款人的街口暱稱或帳號"
+        />
+        <p class="error" id="err-pay">請填寫轉帳帳號末五碼，或街口暱稱／帳號。</p>
+
+        <input
+          type="text"
+          id="website"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          style="position: absolute; left: -9999px"
+          aria-hidden="true"
+        />
+        <p class="error" id="report-err" role="alert"></p>
+        <p class="center" style="margin-top: 14px">
+          <button type="submit" class="btn" id="report-btn">我已完成付款</button>
+        </p>
+        <p class="hint center">我們確認收到款項後，會在二天內開始為你祈福，第三天會寄信通知你。</p>
+      </form>
+
+      <div class="card" id="report-done" hidden>
+        <p><strong>謝謝你！</strong>付款回報已送出，我們也會寄一封「已收到付款回報」的信到你的 Email。</p>
+        <p>我們確認收到款項後，會在二天內開始為你祈福，第三天會寄信通知你。</p>
+        <p class="hint">沒收到信的話，請看一下垃圾郵件匣；有問題可到「<a href="contact.html">聯繫我們</a>」詢問。</p>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/report.js"></script>
+  </body>
+</html>

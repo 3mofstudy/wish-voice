@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>預覽祈禱文｜心願有聲</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="images/wish-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pricing.js"></script>
+  </head>
+  <body data-page="preview">
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container">
+      <div id="no-order" style="display: none">
+        <h1>找不到祈福文資料</h1>
+        <p>可能是頁面已關閉或資料已清除，請重新填寫。</p>
+        <p><a class="btn" href="quote.html">前往填寫祈福文</a></p>
+      </div>
+
+      <div id="preview-view" style="display: none">
+        <h1>預覽整體祈禱文</h1>
+        <p class="lead">祈福當天，我們會照下面的內容誠心朗讀。滿意就前往付款，想修改可以回上一步。</p>
+
+        <div class="card">
+          <dl class="kv">
+            <dt>信仰</dt>
+            <dd id="p-faith"></dd>
+            <dt>方案</dt>
+            <dd id="p-period"></dd>
+            <dt data-video-label></dt>
+            <dd id="p-video"></dd>
+            <dt>錄影加購費</dt>
+            <dd id="p-video-fee"></dd>
+            <dt>焚化</dt>
+            <dd id="p-burn"></dd>
+            <dt>祈福地點</dt>
+            <dd id="p-location"></dd>
+            <dt>廟宇加購</dt>
+            <dd id="p-temple"></dd>
+            <dt>祈福方式</dt>
+            <dd id="p-method"></dd>
+            <dt>祈福文字數</dt>
+            <dd id="p-char-count"></dd>
+            <dt>超字費</dt>
+            <dd id="p-text-fee"></dd>
+          </dl>
+        </div>
+
+        <div class="prayer-preview" id="prayer"></div>
+        <p class="error" id="ooo-warn">
+          祈禱文裡還有 OOO 沒改成當事人資料。如果要修改，請按「回上一步修改」。
+        </p>
+        <p class="hint">〔日期〕會在祈福當天換成實際日期。</p>
+
+        <h2>免責聲明</h2>
+        <p class="disclaimer-box" data-disclaimer></p>
+        <label class="agree">
+          <input type="checkbox" id="agree" />
+          <span>我已閱讀並同意以上免責聲明。</span>
+        </label>
+        <p class="error" id="err-agree">請勾選同意免責聲明。</p>
+
+        <div class="btn-row">
+          <a class="btn btn-outline btn-block" href="quote.html">不滿意，回上一步修改</a>
+          <button type="button" class="btn btn-block" id="go-pay">確認內容，查看報價</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/preview.js"></script>
+  </body>
+</html>

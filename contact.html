@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>聯繫我們｜心願有聲</title>
+    <link rel="icon" href="images/wish-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="config.js"></script>
+    <script src="js/common.js"></script>
+  </head>
+  <body data-page="contact">
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container">
+      <div class="contact-heading">
+        <h1>聯繫我們</h1>
+        <p class="lead">關於祈福、訂單，或想補充的心意，歡迎和我們聊聊。</p>
+      </div>
+
+      <section class="contact-panel" aria-labelledby="line-contact-title">
+        <div class="contact-message">
+          <p class="contact-channel-label"><span aria-hidden="true"></span>LINE 官方帳號</p>
+          <h2 id="line-contact-title">先從一句你好開始。</h2>
+          <p class="contact-copy">方案、訂單或祈福文的問題，都可以直接留言。</p>
+          <p class="contact-account">LINE ID <span id="line-id"></span></p>
+          <div class="contact-actions" data-line-link></div>
+          <p class="contact-hint">加入好友後，請先傳送訊息給我們。</p>
+          <p class="contact-hint" id="service-hours" hidden></p>
+        </div>
+        <figure class="contact-qr-block" id="line-qr-block" hidden>
+          <a
+            id="line-qr-open"
+            class="contact-qr-link"
+            target="_blank"
+            rel="noopener"
+            aria-label="查看 LINE 加好友 QR 碼大圖"
+          >
+            <img id="line-qr" alt="心願有聲 LINE 官方帳號加好友 QR 碼" width="540" height="540" />
+          </a>
+          <figcaption>用 LINE 掃描，即可加入好友</figcaption>
+        </figure>
+      </section>
+
+      <section class="contact-email-row" aria-labelledby="email-contact-title">
+        <div class="contact-email-heading">
+          <span class="contact-email-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </span>
+          <div>
+            <h2 id="email-contact-title">也可以寫封信</h2>
+            <p>Email 聯繫</p>
+          </div>
+        </div>
+        <a class="contact-email-link" id="mail-link"
+          ><span id="contact-email-text"></span><span aria-hidden="true">↗</span></a
+        >
+      </section>
+      <p class="contact-order-note">詢問訂單時，請附上訂單編號，方便我們找到你的心願。</p>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var L = window.SITE_CONFIG.line;
+        document.getElementById("line-id").textContent = L.officialId;
+        if (L.qrImage) {
+          document.getElementById("line-qr").src = L.qrImage;
+          document.getElementById("line-qr-open").href = L.qrImage;
+          document.getElementById("line-qr-block").hidden = false;
+        }
+        if (L.serviceHours) {
+          document.getElementById("service-hours").textContent = "客服時間：" + L.serviceHours;
+          document.getElementById("service-hours").hidden = false;
+        }
+        document.getElementById("contact-email-text").textContent = window.SITE_CONFIG.contactEmail;
+        document.getElementById("mail-link").href = "mailto:" + window.SITE_CONFIG.contactEmail;
+      });
+    </script>
+  </body>
+</html>

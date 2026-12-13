@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>祈福流程｜心願有聲</title>
+    <link rel="icon" href="images/wish-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="config.js"></script>
+    <script src="js/common.js"></script>
+  </head>
+  <body data-page="pray">
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container">
+      <div class="page-heading">
+        <h1>讓忙碌的日常，也有祈福的片刻。</h1>
+        <p class="lead">從寫下心願，到收到祈福完成通知，每一步都清楚、安心。</p>
+      </div>
+      <h2>為什麼叫「心願有聲」？</h2>
+      <div class="card purpose">
+        <p>
+          工作、家庭、通勤……現代人每天都好忙。心裡有想說的願望，想替自己或家人祈求平安，卻常常抽不出時間到廟裡、寺院或教會。
+        </p>
+        <p>
+          <strong>心願有聲</strong
+          >就是為忙碌的你而生：你只要把心願寫下來，我們會依你的信仰，一字一句代你誠心念出聲，並依選擇的配套提供錄影，讓放在心裡的願望有人替你說出口，不會因為忙碌而被耽擱。
+        </p>
+        <p class="hint" style="margin: 0">我們是一般信眾，不是神職人員，也不保證任何結果。</p>
+      </div>
+
+      <h2>祈福地點與方式</h2>
+      <div class="card">
+        <p data-ritual-home></p>
+        <ul data-ritual-methods></ul>
+        <p data-temple-summary></p>
+      </div>
+
+      <h2>祈福流程</h2>
+      <ol class="flow">
+        <li>
+          <span class="icon" aria-hidden="true">✍️</span>
+          <span
+            ><span class="step-no">STEP 1</span><br /><span class="step-title">填寫祈福文</span><br />
+            <span class="step-desc"
+              >選擇信仰、方案、錄影配套與是否焚化，從愛情、婚姻、子女、學業、職場、健康範本中挑一個帶入，把 OOO
+              改成當事人的姓名、出生時間、居住地。開頭、祈願內容與結尾會一起帶入同一個「祈福文內容」欄位，可以直接修改整份文字。</span
+            ></span
+          >
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">👀</span>
+          <span
+            ><span class="step-no">STEP 2</span><br /><span class="step-title">預覽祈禱文</span><br />
+            <span class="step-desc"
+              >看整份祈禱文（開頭＋你的心願＋結尾），不滿意可以回去自由修改。</span
+            ></span
+          >
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🧮</span>
+          <span
+            ><span class="step-no">STEP 3</span><br /><span class="step-title">查看報價</span><br />
+            <span class="step-desc">滿意後馬上算出費用明細。</span></span
+          >
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">💳</span>
+          <span
+            ><span class="step-no">STEP 4</span><br /><span class="step-title">付款</span><br />
+            <span class="step-desc"
+              >確認報價後，填寫 Email（LINE ID 選填），按「確定」送出訂單並查看付款方式。用銀行轉帳或街口好友轉帳後，再按「我已完成付款」回報。我們確認收到款項後，會寄確認信給你。</span
+            ></span
+          >
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">🙏</span>
+          <span
+            ><span class="step-no">STEP 5</span><br /><span class="step-title">開始祈福</span><br />
+            <span class="step-desc"
+              >確認收到款項後，依你選的信仰誠心朗讀心願，錄影次數依所選配套安排。</span
+            ></span
+          >
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">📧</span>
+          <span
+            ><span class="step-no">STEP 6</span><br /><span class="step-title">Email 寄送完成通知</span><br />
+            <span class="step-desc"
+              >祈福完成後，以 Email 通知；有錄影時提供影片連結，有填 LINE ID 也會同步用 LINE
+              通知。心願資料隨後刪除。</span
+            ></span
+          >
+        </li>
+      </ol>
+
+      <h2 id="pricing">選一份適合你的祈福方案</h2>
+      <table class="price-table" id="price-table"></table>
+      <p class="burn-note" data-video-note></p>
+      <p class="burn-note" data-temple-summary></p>
+      <p class="burn-note" data-text-pricing></p>
+      <p class="hint">
+        三種信仰與「無特定信仰」的基本方案價格都一樣。焚化可自由加購，沒加購的祈福文紙本會碎紙銷毀。週方案、月方案的祈福文紙本每次念完都會妥善保存，在方案最後一天一起焚化。
+      </p>
+
+      <p class="center" style="margin-top: 28px">
+        <a class="btn" href="quote.html">開始填寫祈福文</a>
+      </p>
+
+      <h2>免責聲明</h2>
+      <p class="disclaimer-box" data-disclaimer></p>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var C = window.SITE_CONFIG;
+        var rows = Object.keys(C.periods)
+          .map(function (k) {
+            var p = C.periods[k],
+              video = C.video.plans[k],
+              burn = C.burnAddon[k] || 0;
+            return (
+              "<tr><td>" +
+              escapeHtml(p.label) +
+              '<strong class="plan-price">' +
+              formatMoney(p.price) +
+              '</strong><span class="sub">' +
+              escapeHtml(p.desc + "（" + video.includedLabel + "）") +
+              "</span></td>" +
+              "<td>+" +
+              formatMoney(video.addonPrice) +
+              '<span class="sub">' +
+              escapeHtml(video.addonLabel) +
+              '</span><span class="sub">含錄影 ' +
+              formatMoney(p.price + video.addonPrice) +
+              "</span></td>" +
+              "<td>+" +
+              formatMoney(burn) +
+              '<span class="sub">含焚化 ' +
+              formatMoney(p.price + burn) +
+              "</span></td></tr>"
+            );
+          })
+          .join("");
+        document.getElementById("price-table").innerHTML =
+          "<thead><tr><th>方案／基本費用</th><th>錄影加購</th><th>焚化加購</th></tr></thead><tbody>" +
+          rows +
+          "</tbody>";
+      });
+    </script>
+  </body>
+</html>

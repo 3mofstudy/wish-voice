@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>填寫祈福文｜心願有聲</title>
+    <link rel="icon" href="images/wish-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pricing.js"></script>
+  </head>
+  <body data-page="quote">
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container">
+      <div class="page-heading">
+        <h1>填寫祈福文</h1>
+        <p class="lead">填寫完成後，可以先預覽整份祈禱文，滿意再付款。</p>
+      </div>
+
+      <form id="quote-form" novalidate>
+        <fieldset>
+          <label class="label required" for="faith">信仰類型</label>
+          <select id="faith" name="faith" required></select>
+          <p class="error" id="err-faith">請選擇信仰類型。</p>
+        </fieldset>
+
+        <fieldset id="temple-fieldset">
+          <legend data-temple-label></legend>
+          <label class="option">
+            <input type="checkbox" id="temple-prayer" name="templePrayer" aria-describedby="temple-note" />
+            <span
+              ><span class="opt-title" id="temple-option-title"></span><br /><span
+                class="opt-desc"
+                id="temple-option-price"
+              ></span
+            ></span>
+          </label>
+          <p class="hint" id="temple-note"></p>
+        </fieldset>
+
+        <fieldset id="burn-fieldset">
+          <legend>是否加購焚化</legend>
+          <p class="burn-note" id="temple-burn-note" hidden></p>
+          <div class="options" id="burn-options">
+            <label class="option">
+              <input type="radio" name="burn" value="no" checked />
+              <span
+                ><span class="opt-title">不加購</span><br /><span class="opt-desc">朗讀後碎紙銷毀</span></span
+              >
+            </label>
+            <label class="option">
+              <input type="radio" name="burn" value="yes" />
+              <span
+                ><span class="opt-title">加購焚化</span> <span class="opt-desc" id="burn-price"></span
+                ><br /><span class="opt-desc"
+                  >單次念完即焚化；週、月方案的祈福文紙本妥善保存，在方案最後一天一起焚化</span
+                ></span
+              >
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="required">方案</legend>
+          <div class="options cols-3" id="period-options"></div>
+          <p class="error" id="err-period">請選擇方案。</p>
+        </fieldset>
+
+        <fieldset>
+          <legend data-video-label></legend>
+          <div class="options">
+            <label class="option">
+              <input type="radio" name="videoAddon" value="included" checked />
+              <span
+                ><span class="opt-title">方案內含</span><br /><span
+                  class="opt-desc"
+                  id="video-included-label"
+                ></span
+              ></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="videoAddon" value="full" />
+              <span
+                ><span class="opt-title" id="video-addon-title"></span>
+                <span class="opt-desc" id="video-addon-price"></span><br /><span
+                  class="opt-desc"
+                  id="video-addon-label"
+                ></span
+              ></span>
+            </label>
+          </div>
+          <p class="burn-note" id="video-summary" aria-live="polite"></p>
+          <p class="hint" data-video-note></p>
+        </fieldset>
+
+        <details class="faq">
+          <summary>祈福在哪裡進行？</summary>
+          <div>
+            <p data-ritual-home></p>
+            <ul data-ritual-methods></ul>
+          </div>
+        </details>
+
+        <h2>祈福文</h2>
+        <p class="hint" style="margin-top: -4px">
+          選擇信仰與範本後，完整祈福文會自動帶入下方，包含開頭、祈願內容與結尾，你可以直接修改整份文字。<br />〔日期〕會在祈福當天換成實際日期。
+        </p>
+
+        <fieldset>
+          <div class="helper">
+            <img class="tongzi" src="images/tongzi.svg" alt="Q 版小童" />
+            <div class="bubble">
+              祈福文裡寫上當事人的<strong>姓名、出生時間、居住地</strong>，會更容易祈福成功喔！選一個範本，再把
+              OOO 改成當事人的資料吧～
+            </div>
+          </div>
+          <p class="label" style="margin: 6px 0 4px">選擇祈福文範本</p>
+          <div class="chips" id="wish-examples" aria-label="祈福文範本"></div>
+          <p class="hint" id="tpl-status" style="margin: 0 0 8px"></p>
+          <div class="wish-head">
+            <label class="label required" for="wish">祈福文內容</label>
+            <span class="char-count" id="char-count" aria-live="polite"></span>
+          </div>
+          <textarea
+            id="wish"
+            name="wish"
+            rows="12"
+            aria-describedby="prayer-hint char-count err-wish"
+            placeholder="選擇信仰與範本後，這裡會顯示完整祈福文。請把 OOO 改成當事人的資料，其他文字也可以自由修改。"
+          ></textarea>
+          <p class="hint" id="prayer-hint">
+            開頭、祈願內容與結尾都在同一份祈福文中；也可以直接寫下自己的心願。
+          </p>
+          <p class="hint" data-text-pricing></p>
+          <p class="burn-note" id="text-fee" aria-live="polite"></p>
+          <p class="privacy-note">
+            🔒
+            祈福文裡的姓名、出生時間與居住地只用於祈福儀式，不會公開，儀式完成後即刪除。居住地填到縣市即可。
+          </p>
+          <p class="hint">請勿填寫詛咒、傷害他人或違法的內容，這類心願恕不受理並全額退款。</p>
+          <p class="error" id="err-wish">請填寫祈願內容。</p>
+        </fieldset>
+
+        <button type="submit" class="btn btn-block">下一步：預覽整體祈禱文</button>
+      </form>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/quote.js"></script>
+  </body>
+</html>

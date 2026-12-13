@@ -1,0 +1,12 @@
+# 不放上網站的素材（LINE 官方帳號頭像、背景、圖片生成提示詞）
+images/line-official-assets/
+
+# 只留在本機、不公開到 GitHub 的開發檔案
+# apps-script 內含私人通知信箱（OWNER_EMAIL），網站本身不需要
+apps-script/
+scripts/
+.claude/
+AGENTS.md
+CLAUDE.md
+CHANGELOG.md
+範本.md

@@ -1,0 +1,194 @@
+// 共用：頁首導覽、頁尾、免責聲明、金額格式
+(function () {
+  var C = window.SITE_CONFIG;
+
+  window.formatMoney = function (n) {
+    return C.currency + " " + Number(n).toLocaleString("zh-TW");
+  };
+
+  // 以「字」計算長度（中文、英文、emoji 都算 1 個字）
+  window.countChars = function (s) {
+    return Array.from(s || "").length;
+  };
+
+  // 組合整體祈禱文：開頭＋祈願內容＋結尾
+  window.buildPrayer = function (order) {
+    return [order.opening, order.wish, order.closing]
+      .map(function (t) {
+        return String(t || "").trim();
+      })
+      .filter(function (x) {
+        return x;
+      })
+      .join("\n\n");
+  };
+
+  window.escapeHtml = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  function lineLinkHtml() {
+    if (C.line.addFriendUrl) {
+      return (
+        '<a class="line-add-friend" href="' +
+        escapeHtml(C.line.addFriendUrl) +
+        '" target="_blank" rel="noopener" aria-label="加入' +
+        escapeHtml(C.siteName) +
+        ' LINE 官方帳號">' +
+        (C.line.addFriendButtonImage
+          ? '<img src="' + escapeHtml(C.line.addFriendButtonImage) + '" alt="加入好友" height="36">'
+          : "加入 LINE 官方帳號") +
+        "</a>"
+      );
+    }
+    return '<span class="muted">LINE 官方帳號：' + escapeHtml(C.line.officialId) + "</span>";
+  }
+  window.lineLinkHtml = lineLinkHtml;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var page = document.body.getAttribute("data-page");
+
+    var header = document.getElementById("site-header");
+    if (header) {
+      var links = [
+        ["index", "index.html", "首頁"],
+        ["pray", "pray.html", "祈福流程"],
+        ["quote", "quote.html", "填寫祈福文"],
+        ["faq", "faq.html", "常見問題"],
+        ["contact", "contact.html", "聯繫我們"],
+      ];
+      header.innerHTML =
+        '<a class="skip-link" href="#main-content">跳到主要內容</a>' +
+        '<div class="header-inner"><a class="logo" href="index.html" aria-label="' +
+        escapeHtml(C.siteName) +
+        '首頁">' +
+        '<img src="images/wish-mark.svg" alt="" width="39" height="39">' +
+        escapeHtml(C.siteName) +
+        "</a>" +
+        '<nav class="nav" aria-label="主要導覽">' +
+        links
+          .map(function (l) {
+            var activePage = page === "preview" || page === "result" ? "quote" : page;
+            return (
+              '<a href="' +
+              l[1] +
+              '"' +
+              (l[0] === "quote" ? ' class="nav-cta"' : "") +
+              (activePage === l[0] ? ' aria-current="page"' : "") +
+              ">" +
+              l[2] +
+              "</a>"
+            );
+          })
+          .join("") +
+        "</nav></div>";
+    }
+
+    var footer = document.getElementById("site-footer");
+    if (footer) {
+      footer.innerHTML =
+        '<div class="footer-inner"><p>© ' +
+        new Date().getFullYear() +
+        " " +
+        escapeHtml(C.siteName) +
+        "</p>" +
+        '<nav class="footer-links" aria-label="頁尾導覽"><a href="faq.html">常見問題</a>' +
+        '<a href="contact.html">聯繫我們</a></nav>' +
+        "</div>";
+    }
+
+    document.querySelectorAll("[data-disclaimer]").forEach(function (el) {
+      el.textContent = C.disclaimer;
+    });
+    document.querySelectorAll("[data-line-link]").forEach(function (el) {
+      el.innerHTML = lineLinkHtml();
+    });
+    document.querySelectorAll("[data-temple-label]").forEach(function (el) {
+      el.textContent = C.templePrayer.label;
+    });
+    document.querySelectorAll("[data-video-label]").forEach(function (el) {
+      el.textContent = C.video.label;
+    });
+    document.querySelectorAll("[data-video-note]").forEach(function (el) {
+      el.textContent = C.video.note;
+    });
+    document.querySelectorAll("[data-video-summary]").forEach(function (el) {
+      el.textContent = Object.keys(C.periods)
+        .map(function (key) {
+          var p = C.video.plans[key];
+          return (
+            C.periods[key].label +
+            "：" +
+            p.includedLabel +
+            "；加 " +
+            formatMoney(p.addonPrice) +
+            "，" +
+            p.addonLabel +
+            "。"
+          );
+        })
+        .join("\n");
+    });
+    document.querySelectorAll("[data-ritual-home]").forEach(function (el) {
+      el.textContent = C.ritual.homeSummary;
+    });
+    document.querySelectorAll("[data-ritual-methods]").forEach(function (el) {
+      el.innerHTML = Object.keys(C.faiths)
+        .map(function (key) {
+          return (
+            "<li><strong>" +
+            escapeHtml(C.faiths[key].label) +
+            "</strong>：" +
+            escapeHtml(C.ritual.methods[key]) +
+            "</li>"
+          );
+        })
+        .join("");
+    });
+    document.querySelectorAll("[data-temple-summary]").forEach(function (el) {
+      var T = C.templePrayer;
+      el.hidden = !T.enabled;
+      el.textContent = T.label + "：" + T.templeName + "（+" + formatMoney(T.price) + "）。" + T.note;
+    });
+    document.querySelectorAll("[data-text-pricing]").forEach(function (el) {
+      var P = C.textPricing;
+      el.textContent =
+        "完整祈福文（含開頭、結尾）" +
+        P.includedChars +
+        " 字內含於方案；超過後每 " +
+        P.blockChars +
+        " 字加收 " +
+        formatMoney(P.blockPrice) +
+        "，不足 " +
+        P.blockChars +
+        " 字以一級計算，每筆訂單計收一次，最多 " +
+        C.wishMaxLength +
+        " 字。";
+    });
+
+    // 三個訂單頁共用步驟提示，不影響既有表單或送單功能。
+    var steps = { quote: 0, preview: 1, result: 2 };
+    var main = document.querySelector("main");
+    if (main && Object.prototype.hasOwnProperty.call(steps, page)) {
+      var progress = document.createElement("ol");
+      progress.className = "progress-steps";
+      progress.setAttribute("aria-label", "祈福文填寫進度");
+      progress.innerHTML = ["填寫心願", "預覽確認", "報價付款"]
+        .map(function (label, i) {
+          return (
+            "<li" +
+            (steps[page] === i ? ' aria-current="step"' : "") +
+            '><span aria-hidden="true">' +
+            (i + 1) +
+            "</span>" +
+            label +
+            "</li>"
+          );
+        })
+        .join("");
+      main.insertBefore(progress, main.firstChild);
+    }
+  });
+})();

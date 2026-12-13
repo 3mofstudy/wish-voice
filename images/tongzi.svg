@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="Q 版小童">
+  <g stroke="#2b2f4a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 身體 -->
+    <path d="M30,74 Q24,108 28,112 L72,112 Q76,108 70,74 Z" fill="#ffe3c8"/>
+    <path d="M34,76 L66,76 L62,104 Q50,110 38,104 Z" fill="#ff5e6c"/>
+    <path d="M42,84 q8,6 16,0" fill="none" stroke="#ffe7a3" stroke-width="2.5"/>
+    <circle cx="50" cy="94" r="4" fill="#ffe7a3"/>
+    <!-- 舉起的手 -->
+    <path d="M66,80 Q80,74 82,60 L90,60 Q90,80 70,88 Z" fill="#ffe3c8"/>
+    <circle cx="86" cy="56" r="7" fill="#ffe3c8"/>
+    <!-- 另一隻手 -->
+    <path d="M34,80 Q24,88 26,100 L33,100 Q32,90 38,86 Z" fill="#ffe3c8"/>
+    <!-- 雙髻 -->
+    <circle cx="28" cy="18" r="11" fill="#2b2f4a"/>
+    <circle cx="72" cy="18" r="11" fill="#2b2f4a"/>
+    <path d="M22,26 l12,-4" stroke="#ff5e6c" stroke-width="3"/>
+    <path d="M78,26 l-12,-4" stroke="#ff5e6c" stroke-width="3"/>
+    <!-- 頭 -->
+    <circle cx="50" cy="48" r="28" fill="#ffe3c8"/>
+    <path d="M22,46 Q22,20 50,20 Q78,20 78,46 Q70,32 58,30 Q52,38 42,32 Q30,34 22,46 Z" fill="#2b2f4a"/>
+    <!-- 笑眼 -->
+    <path d="M36,52 q5,-6 10,0" fill="none" stroke-width="2.6"/>
+    <path d="M54,52 q5,-6 10,0" fill="none" stroke-width="2.6"/>
+    <path d="M44,61 q6,7 12,0 Z" fill="#ff5e6c" stroke-width="1.8"/>
+    <g fill="#ffaaa8" stroke="none" opacity=".85">
+      <ellipse cx="34" cy="60" rx="5" ry="3"/><ellipse cx="66" cy="60" rx="5" ry="3"/>
+    </g>
+  </g>
+</svg>

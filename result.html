@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>報價與付款｜心願有聲</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="images/wish-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Huninn&amp;family=LXGW+WenKai+TC:wght@400;700&amp;family=Noto+Sans+TC:wght@400;700&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pricing.js"></script>
+  </head>
+  <body data-page="result">
+    <header id="site-header"></header>
+
+    <main id="main-content" class="container">
+      <div id="no-order" style="display: none">
+        <h1>找不到問卷資料</h1>
+        <p>可能是頁面已關閉或資料已清除，請重新填寫詢價問卷。</p>
+        <p><a class="btn" href="quote.html">前往詢價問卷</a></p>
+      </div>
+
+      <div id="order-view" style="display: none">
+        <h1>您的報價</h1>
+        <div id="payment-section" class="payment-layout" hidden>
+          <section class="payment-col" aria-labelledby="payment-method-heading">
+            <h2 id="payment-method-heading" tabindex="-1">付款方式</h2>
+            <div class="payment-intro">
+            <p>請選擇付款方式，付款 <strong id="pay-total"></strong>。</p>
+            <p
+              class="hint payment-reminder-status"
+              id="reminder-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+            <label class="label" for="pay-method-select">選擇付款方式</label>
+            </div>
+            <div class="payment-body">
+              <select id="pay-method-select"></select>
+              <div class="pay-methods" id="pay-methods"></div>
+            </div>
+          </section>
+          <section class="payment-col" id="report-col" aria-labelledby="payment-report-heading">
+            <h2 id="payment-report-heading" tabindex="-1">付款後請告訴我們</h2>
+            <div class="payment-intro" id="report-intro"></div>
+            <div class="payment-body" id="report-body">
+            <div class="card" id="paid-box">
+              <p>
+                付款資訊與祈福文附件已寄到你的 Email<span id="paid-email"></span>。完成付款後，請點信中的「填寫付款回報」連結，銀行轉帳填轉帳帳號末五碼；街口好友轉帳填付款人的街口暱稱或帳號。
+              </p>
+              <p class="center" style="margin-top: 14px">
+                <a class="btn" id="report-link" href="report.html">前往付款回報</a>
+              </p>
+              <div class="helper paid-helper">
+                <img class="tongzi" src="images/tongzi.svg" alt="Q 版小童" />
+                <div class="bubble">
+                  我們確認收到款項後，會在二天內開始為你祈福，第三天會寄信通知你<span id="line-note"></span>。
+                </div>
+              </div>
+            </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="order-summary">
+          <div class="card" id="submit-status"></div>
+          <p class="muted" id="order-no-line">訂單編號：<strong id="order-no"></strong></p>
+
+          <div class="card" id="quote-card">
+            <table class="quote-table" id="quote-lines"></table>
+          </div>
+        </div>
+
+        <div class="card" id="order-details">
+          <h3 style="margin-top: 0">訂單內容</h3>
+          <dl class="kv">
+            <dt>信仰</dt>
+            <dd id="o-faith"></dd>
+            <dt>方案</dt>
+            <dd id="o-period"></dd>
+            <dt data-video-label></dt>
+            <dd id="o-video"></dd>
+            <dt>焚化</dt>
+            <dd id="o-burn"></dd>
+            <dt>祈福地點</dt>
+            <dd id="o-location"></dd>
+            <dt>廟宇加購</dt>
+            <dd id="o-temple"></dd>
+            <dt>祈福方式</dt>
+            <dd id="o-method"></dd>
+            <dt>祈福文字數</dt>
+            <dd id="o-char-count"></dd>
+          </dl>
+          <p class="label" style="margin-top: 12px">整體祈禱文</p>
+          <div class="wish-preview" id="o-wish"></div>
+        </div>
+
+        <form class="card payment-confirm" id="payment-confirm" novalidate>
+          <h2>聯絡方式</h2>
+          <p class="hint" style="margin-top: -4px">
+            付款確認與祈福完成通知會寄到你的 Email；有錄影時會提供影片連結。有填 LINE ID 的話，也會同步用 LINE
+            通知你。
+          </p>
+
+          <fieldset>
+            <label class="label required" for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              maxlength="100"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="例如：name@gmail.com"
+            />
+            <p class="error" id="err-email">請填寫正確的 Email。</p>
+          </fieldset>
+
+          <fieldset>
+            <label class="label" for="line-id">LINE ID（選填）</label>
+            <input
+              type="text"
+              id="line-id"
+              name="lineId"
+              maxlength="50"
+              autocomplete="off"
+              placeholder="想收到 LINE 通知再填"
+            />
+          </fieldset>
+          <p>請確認報價與聯絡方式，按下「確定」送出訂單後，會顯示付款方式並將付款資訊寄到你的 Email。</p>
+          <p class="center">
+            <button type="submit" class="btn" id="confirm-pay-btn">確定</button>
+          </p>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            style="position: absolute; left: -9999px"
+            aria-hidden="true"
+          />
+          <p class="error" id="confirm-err" role="alert"></p>
+        </form>
+
+        <div id="disclaimer-block">
+          <h2>免責聲明</h2>
+          <p class="disclaimer-box" data-disclaimer></p>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="js/result.js"></script>
+  </body>
+</html>
