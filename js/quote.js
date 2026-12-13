@@ -160,7 +160,7 @@
     }
     wish.addEventListener("input", updateCount);
 
-    // 焚化價格依期間顯示
+    // 焚燒祈禱文價格依期間顯示
     function updateBurnPrice() {
       var period = selected("period") || "single";
       $("burn-price").textContent = "（+" + formatMoney(C.burnAddon[period] || 0) + "）";

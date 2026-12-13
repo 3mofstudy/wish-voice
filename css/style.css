@@ -397,8 +397,16 @@ main.container {
   padding-top: 42px;
   padding-bottom: 70px;
 }
-body[data-page="pray"] main.container {
+/* 首頁下方的祈福流程與價目表（原 pray.html） */
+.home-flow {
   max-width: 1040px;
+  padding-block: 38px 70px;
+  border-top: 1px dashed #2b2f4a50;
+}
+.home-flow .page-heading h2 {
+  margin-top: 0;
+  font-size: clamp(26px, 4.5vw, 34px);
+  line-height: 1.5;
 }
 h1 {
   font-size: clamp(28px, 5vw, 39px);
@@ -455,6 +463,27 @@ p {
 }
 .card > :last-child {
   margin-bottom: 0;
+}
+/* 首頁的介紹影片：點了才播放 */
+.home-video {
+  padding-block: 38px 10px;
+  border-top: 1px dashed #2b2f4a50;
+}
+.home-video[hidden] {
+  display: none;
+}
+.intro-video {
+  max-width: 880px;
+  margin: 0 auto 24px;
+}
+.intro-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
 }
 .card.purpose {
   background: #e8f5ed;
@@ -776,6 +805,10 @@ textarea.short {
   padding: 10px 14px;
   border-radius: 12px;
 }
+/* 價目表下方第一則備註與表格留白 */
+.price-table + .burn-note {
+  margin-top: 32px;
+}
 .error {
   display: none;
   color: #a92843;
@@ -792,6 +825,15 @@ textarea.short {
   padding: 18px 20px;
   font-size: 13px;
   line-height: 2;
+}
+/* 首頁的免責聲明：字放大、改淡紫底，和黃色備註區分 */
+.home-flow .disclaimer-box {
+  border: 1.5px solid var(--ink);
+  background: var(--lavender);
+  padding: 20px 24px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--ink);
 }
 .agree {
   display: flex;

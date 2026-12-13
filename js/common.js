@@ -54,7 +54,6 @@
     if (header) {
       var links = [
         ["index", "index.html", "首頁"],
-        ["pray", "pray.html", "祈福流程"],
         ["quote", "quote.html", "填寫祈福文"],
         ["faq", "faq.html", "常見問題"],
         ["contact", "contact.html", "聯繫我們"],
@@ -99,6 +98,15 @@
         "</div>";
     }
 
+    // 介紹影片：config.js 的 introVideo 有 src 才顯示，點了才播放
+    document.querySelectorAll("[data-intro-video]").forEach(function (el) {
+      var iv = C.introVideo,
+        v = el.querySelector("video");
+      if (!iv || !iv.src || !v) return;
+      v.src = iv.src;
+      if (iv.poster) v.poster = iv.poster;
+      el.hidden = false;
+    });
     document.querySelectorAll("[data-disclaimer]").forEach(function (el) {
       el.textContent = C.disclaimer;
     });

@@ -1,5 +1,5 @@
 // 報價計算（只讀 config.js，不要在這裡寫死價格）
-// 信仰不影響基本方案價格；實體廟宇祈禱已含焚化，不重複收取焚化加購費。
+// 信仰不影響基本方案價格；實體廟宇祈禱已含焚燒祈禱文，不重複收取焚燒加購費。
 (function () {
   var C = window.SITE_CONFIG;
 
@@ -34,7 +34,7 @@
     var templePrayer = !!(T && T.enabled && order.faith === T.faith && order.templePrayer === true);
     var burnIncluded = !!(templePrayer && T.includesBurn);
     var burnAddon = !!order.burn && !burnIncluded;
-    if (burnAddon) lines.push({ label: "加購焚化", amount: C.burnAddon[order.period] || 0 });
+    if (burnAddon) lines.push({ label: "加購焚燒祈禱文", amount: C.burnAddon[order.period] || 0 });
     var templeFee = templePrayer ? T.price : 0;
     if (templePrayer)
       lines.push({

@@ -71,7 +71,7 @@
     var burnText = q.burnIncluded
       ? C.templePrayer.includedBurnLabel
       : q.burn
-        ? "加購焚化"
+        ? "加購焚燒祈禱文"
         : "不加購（碎紙銷毀）";
     $("o-faith").textContent = q.faith.label;
     $("o-period").textContent = q.period.label + "（" + q.period.desc + "）";
@@ -341,7 +341,7 @@
         lineId: order.lineId || "",
         faith: q.faith.label,
         period: q.period.label,
-        burn: q.burnIncluded ? C.templePrayer.includedBurnLabel : q.burn ? "加購焚化" : "不加購",
+        burn: q.burnIncluded ? C.templePrayer.includedBurnLabel : q.burn ? "加購焚燒祈禱文" : "不加購",
         templePrayer: q.templePrayer,
         templeFee: q.templeFee,
         ritualLocation: q.location,

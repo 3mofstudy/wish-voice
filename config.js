@@ -66,8 +66,8 @@ window.SITE_CONFIG = {
     note: "錄影次數依方案與加購配套提供；加購費每筆訂單收取一次，有錄影時以 Email 提供影片連結。",
   },
 
-  // 加購焚化的費用（依方案），所有信仰都可以選擇加購。
-  // 週、月方案的祈福文紙本每次念完妥善保存，在方案最後一天一起焚化。
+  // 加購焚燒祈禱文的費用（依方案），所有信仰都可以選擇加購。
+  // 週、月方案的祈福文紙本每次念完妥善保存，在方案最後一天一起焚燒。
   burnAddon: {
     single: 50,
     week: 100,
@@ -88,7 +88,7 @@ window.SITE_CONFIG = {
   defaultFaith: "none",
   faithDisabledNote: "（尚在建置中）",
 
-  // 實體廟宇祈禱：每筆訂單加收一次，已含焚化、不重複收費，預設不加購。
+  // 實體廟宇祈禱：每筆訂單加收一次，已含焚燒祈禱文、不重複收費，預設不加購。
   templePrayer: {
     enabled: true,
     faith: "taoist",
@@ -96,10 +96,10 @@ window.SITE_CONFIG = {
     templeName: "桃園慈護宮",
     price: 100,
     includesBurn: true,
-    includedBurnLabel: "已含焚化",
-    includedBurnNote: "實體廟宇祈禱已包含焚化費用，不需另外加購。",
-    note: "目前僅開放道教／民間信仰，每筆訂單加收一次，已包含焚化費用；改選其他信仰會取消此加購。",
-    method: "由一般信眾本人前往廟宇代為朗讀心願，並依方案安排焚化；錄影依所選配套提供。",
+    includedBurnLabel: "已含焚燒祈禱文",
+    includedBurnNote: "實體廟宇祈禱已包含焚燒祈禱文的費用，不需另外加購。",
+    note: "目前僅開放道教／民間信仰，每筆訂單加收一次，已包含焚燒祈禱文的費用；改選其他信仰會取消此加購。",
+    method: "由一般信眾本人前往廟宇代為朗讀心願，並依方案安排焚燒祈禱文；錄影依所選配套提供。",
   },
 
   // 服務者的實際祈福方式，並非各宗教的通行儀軌。
@@ -197,7 +197,7 @@ window.SITE_CONFIG = {
       note: "請使用街口支付掃碼或依帳號進行好友轉帳，金額請輸入上方總額；點圖片可查看大圖。",
     },
     // 之後申請好綠界收款連結，可以把連結填在這裡（每個方案一個），留空就不顯示。
-    // 鍵的格式：方案_是否焚化，例如 "single_burn"、"single_noburn"、"week_burn"
+    // 鍵的格式：方案_是否焚燒祈禱文，例如 "single_burn"、"single_noburn"、"week_burn"
     // 加購廟宇時鍵後接 _temple；有超字費再接 _text金額；加購錄影再接 _video金額。
     // 例如 month_burn_temple_text20_video300，只使用完整符合訂單加購的連結。
     // 只有完整符合加購與超字費的連結才會顯示，避免付到較低金額。
@@ -231,6 +231,13 @@ window.SITE_CONFIG = {
     qrImage: "images/linefriend_GW/L_gainfriends_2dbarcodes_GW.png",
     // 客服時間（留空就不顯示）
     serviceHours: "",
+  },
+
+  // ---------------------------------------------------------
+  // 首頁的介紹影片（點了才播放；換影片只改這裡，src 留空就不顯示）
+  introVideo: {
+    src: "videos/wish-voice-intro.mp4",
+    poster: "videos/wish-voice-intro-poster.jpg",
   },
 
   // ---------------------------------------------------------

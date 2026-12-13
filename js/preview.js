@@ -38,7 +38,7 @@
     $("p-burn").textContent = q.burnIncluded
       ? window.SITE_CONFIG.templePrayer.includedBurnLabel
       : q.burn
-        ? "加購焚化"
+        ? "加購焚燒祈禱文"
         : "不加購（碎紙銷毀）";
     $("p-location").textContent = q.location;
     $("p-temple").textContent = q.templePrayer ? "+" + formatMoney(q.templeFee) : "不加購";
