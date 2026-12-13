@@ -37,14 +37,22 @@
     function faithEnabled(k) {
       return !!(C.faiths[k] && !C.faiths[k].disabled);
     }
-    $("faith").innerHTML = Object.keys(C.faiths)
+    // 可選的信仰在前，尚在建置中的排到最下面（字較小、斜體）。
+    var faithKeys = Object.keys(C.faiths);
+    $("faith").innerHTML = faithKeys
+      .filter(faithEnabled)
+      .concat(
+        faithKeys.filter(function (k) {
+          return !faithEnabled(k);
+        }),
+      )
       .map(function (k) {
         var off = !faithEnabled(k);
         return (
           '<option value="' +
           k +
           '"' +
-          (off ? " disabled" : "") +
+          (off ? ' class="faith-off" disabled' : "") +
           ">" +
           escapeHtml(C.faiths[k].label + (off ? C.faithDisabledNote || "" : "")) +
           "</option>"

@@ -1640,3 +1640,10 @@ body[data-page="contact"] main.container {
     animation: none !important;
   }
 }
+
+/* 信仰下拉選單：尚在建置中的選項（字較小、斜體）。部分瀏覽器與手機原生選單不套用 option 樣式。 */
+select option.faith-off {
+  font-size: 0.85em;
+  font-style: italic;
+  color: #8a8f99;
+}
