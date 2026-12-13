@@ -54,6 +54,14 @@
     $("prayer").innerHTML = parts.join("\n\n");
 
     $("agree").checked = !!order.agreed;
+    // 訂單編號後段用不可預測的亂數，避免別人猜到編號去亂填付款回報。
+    function randomDigits(n) {
+      var out = "";
+      var buf = new Uint32Array(n);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf);
+      for (var i = 0; i < n; i++) out += (buf[i] ? buf[i] : Math.floor(Math.random() * 1e9)) % 10;
+      return out;
+    }
     function makeOrderNo() {
       var d = new Date(),
         pad = function (n) {
@@ -66,7 +74,7 @@
         pad(d.getDate()) +
         pad(d.getHours()) +
         pad(d.getMinutes()) +
-        Math.floor(100 + Math.random() * 900)
+        randomDigits(6)
       );
     }
 

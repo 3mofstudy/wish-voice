@@ -287,13 +287,21 @@
           return r.json();
         })
         .then(function (res) {
-          if (!res.ok) throw new Error(res.error || "寄送失敗");
+          if (!res.ok) {
+            var err = new Error(res.error || "寄送失敗");
+            // 後端限制（例如同一信箱今天已收滿付款提醒）會帶 code 與給客人看的中文說明。
+            if (res.code && res.error) err.userMessage = res.error;
+            throw err;
+          }
           order.paymentReminderSent = true;
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify(order));
           reminderStatus("付款資訊已寄到你的 Email，若沒收到，請查看垃圾郵件匣。", false);
         })
-        .catch(function () {
-          reminderStatus("付款資訊信暫時沒有寄出，請直接依下方方式付款；有問題可到「聯繫我們」詢問。", true);
+        .catch(function (err) {
+          reminderStatus(
+            (err && err.userMessage) || "付款資訊信暫時沒有寄出，請直接依下方方式付款；有問題可到「聯繫我們」詢問。",
+            true,
+          );
         });
     }
     if ((order.paymentConfirmed || order.paidReported) && validEmail(order.email || "")) showPayment();
@@ -344,6 +352,11 @@
         videoCount: q.video.count,
         videoFee: q.video.fee,
         total: q.total,
+        // 後端用這些選項依價目表重新計算金額，前端的 total 只用來比對
+        periodKey: order.period,
+        faithKey: order.faith,
+        burnAddon: !!order.burn,
+        videoAddon: order.videoAddon === true,
         prayer: buildPrayer(order),
         disclaimer: C.disclaimer,
       };
