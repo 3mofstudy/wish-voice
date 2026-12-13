@@ -25,7 +25,7 @@
   window.calculateQuote = function (order) {
     var period = C.periods[order.period];
     var faith = C.faiths[order.faith];
-    if (!period || !faith) return null;
+    if (!period || !faith || faith.disabled) return null;
     var text = calculatePrayerText(buildPrayer(order));
     if (text.overLimit) return null;
     var video = calculateVideo(order);

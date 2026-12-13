@@ -76,14 +76,17 @@ window.SITE_CONFIG = {
 
   // ---------------------------------------------------------
   // 信仰不影響基本方案價格；實體廟宇祈禱的加購資格另行設定。
+  // disabled: true 的信仰在下拉選單顯示為無法點選，並加上 disabledNote；
+  // 找到配合的寺廟／教會後，刪掉 disabled 這一項即可開放。defaultFaith 不可設為停用的信仰。
   // ---------------------------------------------------------
   faiths: {
     taoist: { label: "道教／民間信仰" },
-    buddhist: { label: "佛教" },
-    christian: { label: "基督教／天主教" },
+    buddhist: { label: "佛教", disabled: true },
+    christian: { label: "基督教／天主教", disabled: true },
     none: { label: "無特定信仰／心靈祝福" },
   },
   defaultFaith: "none",
+  faithDisabledNote: "（尚在建置中）",
 
   // 實體廟宇祈禱：每筆訂單加收一次，已含焚化、不重複收費，預設不加購。
   templePrayer: {

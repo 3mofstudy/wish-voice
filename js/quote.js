@@ -33,13 +33,26 @@
       return text;
     }
 
-    // 信仰下拉選單，初次填寫預設無特定信仰。
+    // 信仰下拉選單，初次填寫預設無特定信仰；尚在建置中的信仰顯示但無法點選。
+    function faithEnabled(k) {
+      return !!(C.faiths[k] && !C.faiths[k].disabled);
+    }
     $("faith").innerHTML = Object.keys(C.faiths)
       .map(function (k) {
-        return '<option value="' + k + '">' + escapeHtml(C.faiths[k].label) + "</option>";
+        var off = !faithEnabled(k);
+        return (
+          '<option value="' +
+          k +
+          '"' +
+          (off ? " disabled" : "") +
+          ">" +
+          escapeHtml(C.faiths[k].label + (off ? C.faithDisabledNote || "" : "")) +
+          "</option>"
+        );
       })
       .join("");
-    if (C.faiths[C.defaultFaith]) $("faith").value = C.defaultFaith;
+    var firstFaith = Object.keys(C.faiths).filter(faithEnabled)[0];
+    $("faith").value = faithEnabled(C.defaultFaith) ? C.defaultFaith : firstFaith;
 
     function updateTempleOption() {
       var T = C.templePrayer;
@@ -209,7 +222,8 @@
       var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
       if (saved) {
         if (C.faiths[saved.faith]) {
-          $("faith").value = saved.faith;
+          // 草稿若是已停用的信仰，維持預設信仰，下面會把開頭結尾換成目前信仰。
+          if (faithEnabled(saved.faith)) $("faith").value = saved.faith;
           lastFaith = saved.faith;
         }
         var p = form.querySelector('input[name="period"][value="' + saved.period + '"]');
@@ -227,7 +241,7 @@
       /* 忽略 */
     }
 
-    if (!lastFaith) applyTemplates(selected("faith"));
+    if (!lastFaith || lastFaith !== selected("faith")) applyTemplates(selected("faith"));
     updateTempleOption();
     updateBurnPrice();
     updateVideoOptions();
@@ -240,7 +254,7 @@
         $(errId).classList.toggle("show", !cond);
         if (!cond) ok = false;
       }
-      check(!!selected("faith"), "err-faith");
+      check(faithEnabled(selected("faith")), "err-faith");
       check(!!selected("period"), "err-period");
       var withinLimit = !calculatePrayerText(wish.value).overLimit;
       $("err-wish").textContent = withinLimit ? "請填寫祈願內容。" : "完整祈福文請勿超過 " + max + " 字。";

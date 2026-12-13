@@ -139,7 +139,7 @@
         .map(function (key) {
           return (
             "<li><strong>" +
-            escapeHtml(C.faiths[key].label) +
+            escapeHtml(C.faiths[key].label + (C.faiths[key].disabled ? C.faithDisabledNote || "" : "")) +
             "</strong>：" +
             escapeHtml(C.ritual.methods[key]) +
             "</li>"
