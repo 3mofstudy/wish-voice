@@ -3,6 +3,13 @@
 (function () {
   var C = window.SITE_CONFIG;
 
+  // 依 key 找實體祈禱的廟宇；找不到（例如舊草稿沒有 templeKey）就用第一間。
+  window.findTemple = function (key) {
+    var list = (C.templePrayer && C.templePrayer.temples) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return list[0] || null;
+  };
+
   window.calculateVideo = function (order) {
     var plan = C.video.plans[order.period];
     if (!plan) return null;
@@ -35,10 +42,11 @@
     var burnIncluded = !!(templePrayer && T.includesBurn);
     var burnAddon = !!order.burn && !burnIncluded;
     if (burnAddon) lines.push({ label: "加購焚燒祈禱文", amount: C.burnAddon[order.period] || 0 });
+    var temple = templePrayer ? window.findTemple(order.templeKey) : null;
     var templeFee = templePrayer ? T.price : 0;
     if (templePrayer)
       lines.push({
-        label: T.label + "（" + T.templeName + (burnIncluded ? "，" + T.includedBurnLabel : "") + "）",
+        label: T.label + "（" + temple.name + (burnIncluded ? "，" + T.includedBurnLabel : "") + "）",
         amount: templeFee,
       });
     if (video.addon) lines.push({ label: C.video.addonLabel + "（" + video.label + "）", amount: video.fee });
@@ -57,9 +65,10 @@
       video: video,
       templePrayer: templePrayer,
       templeFee: templeFee,
+      templeKey: temple ? temple.key : "",
       charCount: text.charCount,
       textFee: text.fee,
-      location: templePrayer ? T.templeName : C.ritual.homeLocation,
+      location: templePrayer ? temple.name : C.ritual.homeLocation,
       ritualMethod: templePrayer ? T.method : C.ritual.methods[order.faith],
     };
   };

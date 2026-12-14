@@ -55,6 +55,7 @@
       var links = [
         ["index", "index.html", "首頁"],
         ["quote", "quote.html", "填寫祈福文"],
+        ["temples", "temples.html", "寺廟介紹"],
         ["faq", "faq.html", "常見問題"],
         ["contact", "contact.html", "聯繫我們"],
       ];
@@ -155,10 +156,60 @@
         })
         .join("");
     });
+    // 寺廟介紹頁：內容在 config.js 的 templeGuide
+    document.querySelectorAll("[data-temple-guide]").forEach(function (el) {
+      var G = C.templeGuide;
+      if (!G) return;
+      el.innerHTML = G.groups
+        .map(function (g) {
+          var head = '<h2 class="temple-group-title">' + escapeHtml(g.title) + "</h2>";
+          if (g.comingSoon) {
+            return (
+              '<section class="temple-group">' + head +
+              '<div class="card temple-soon"><span class="temple-badge soon">建置中</span><p>' +
+              escapeHtml(g.note || "") + "</p></div></section>"
+            );
+          }
+          return (
+            '<section class="temple-group">' + head + '<div class="temple-list">' +
+            g.temples
+              .map(function (t) {
+                return (
+                  '<article class="card temple-card">' +
+                  (t.image
+                    ? '<figure class="temple-photo"><img src="' + escapeHtml(t.image) + '" alt="' +
+                      escapeHtml(t.imageAlt || t.name) + '" loading="lazy" width="960" height="720">' +
+                      (t.credit
+                        ? '<figcaption><a href="' + escapeHtml(t.creditUrl || "#") +
+                          '" target="_blank" rel="noopener">' + escapeHtml(t.credit) + "</a></figcaption>"
+                        : "") +
+                      "</figure>"
+                    : "") +
+                  (t.badge ? '<span class="temple-badge">' + escapeHtml(t.badge) + "</span>" : "") +
+                  "<h3>" + escapeHtml(t.name) + "</h3>" +
+                  '<dl class="temple-facts"><dt>主祀</dt><dd>' + escapeHtml(t.deity) +
+                  "</dd><dt>地址</dt><dd>" + escapeHtml(t.address) + "</dd></dl>" +
+                  t.paragraphs.map(function (p) { return "<p>" + escapeHtml(p) + "</p>"; }).join("") +
+                  "</article>"
+                );
+              })
+              .join("") +
+            "</div></section>"
+          );
+        })
+        .join("");
+    });
+    document.querySelectorAll("[data-temple-guide-intro]").forEach(function (el) {
+      el.textContent = C.templeGuide ? C.templeGuide.intro : "";
+    });
+    document.querySelectorAll("[data-temple-guide-source]").forEach(function (el) {
+      el.textContent = C.templeGuide ? C.templeGuide.sourceNote : "";
+    });
     document.querySelectorAll("[data-temple-summary]").forEach(function (el) {
       var T = C.templePrayer;
       el.hidden = !T.enabled;
-      el.textContent = T.label + "：" + T.templeName + "（+" + formatMoney(T.price) + "）。" + T.note;
+      var names = (T.temples || []).map(function (t) { return t.name; }).join("、");
+      el.textContent = T.label + "：可選擇" + names + "（+" + formatMoney(T.price) + "）。" + T.note;
     });
     document.querySelectorAll("[data-text-pricing]").forEach(function (el) {
       var P = C.textPricing;

@@ -62,6 +62,26 @@
     var firstFaith = Object.keys(C.faiths).filter(faithEnabled)[0];
     $("faith").value = faithEnabled(C.defaultFaith) ? C.defaultFaith : firstFaith;
 
+    // 可選擇的廟宇（config.js 的 templePrayer.temples）
+    if (C.templePrayer && C.templePrayer.temples) {
+      $("temple-choose-label").textContent = C.templePrayer.chooseLabel || "選擇祈福廟宇";
+      $("temple-options").innerHTML = C.templePrayer.temples
+        .map(function (t, i) {
+          return (
+            '<label class="option"><input type="radio" name="templeKey" value="' +
+            escapeHtml(t.key) +
+            '"' +
+            (i === 0 ? " checked" : "") +
+            ' /><span><span class="opt-title">' +
+            escapeHtml(t.name) +
+            '</span><br /><span class="opt-desc">' +
+            escapeHtml(t.desc || "") +
+            "</span></span></label>"
+          );
+        })
+        .join("");
+    }
+
     function updateTempleOption() {
       var T = C.templePrayer;
       $("temple-fieldset").hidden = !T || !T.enabled;
@@ -76,8 +96,9 @@
         if (includedBurn) input.checked = input.value === "no";
       });
       $("temple-burn-note").textContent = T ? T.includedBurnNote : "";
+      $("temple-choice").hidden = !(allowed && $("temple-prayer").checked);
       if (T) {
-        $("temple-option-title").textContent = T.templeName;
+        $("temple-option-title").textContent = "到實體廟宇代為朗讀";
         $("temple-option-price").textContent = "+" + formatMoney(T.price);
         $("temple-note").textContent = T.note;
       }
@@ -242,6 +263,8 @@
         var b = form.querySelector('input[name="burn"][value="' + (saved.burn ? "yes" : "no") + '"]');
         if (b) b.checked = true;
         $("temple-prayer").checked = saved.templePrayer === true;
+        var tk = form.querySelector('input[name="templeKey"][value="' + saved.templeKey + '"]');
+        if (tk) tk.checked = true;
         // 相容舊版的三段式草稿；新版完整文字不會重複加上開頭與結尾。
         wish.value = buildPrayer(saved);
       }
@@ -285,6 +308,7 @@
         videoAddon: selected("videoAddon") === "full",
         burn: selected("burn") === "yes",
         templePrayer: !$("temple-prayer").disabled && $("temple-prayer").checked,
+        templeKey: selected("templeKey") || "",
         email: (prev && prev.email) || "",
         lineId: (prev && prev.lineId) || "",
         // wish 儲存完整祈福文，保留既有訂單格式與 buildPrayer 的相容性。

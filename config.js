@@ -44,21 +44,21 @@ window.SITE_CONFIG = {
       single: {
         includedCount: 0,
         fullCount: 1,
-        addonPrice: 20,
+        addonPrice: 120,
         includedLabel: "不提供錄影",
         addonLabel: "提供 1 次錄影",
       },
       week: {
         includedCount: 1,
         fullCount: 5,
-        addonPrice: 80,
+        addonPrice: 360,
         includedLabel: "內含 1 次錄影",
         addonLabel: "5 次祈福皆錄影",
       },
       month: {
         includedCount: 4,
         fullCount: 22,
-        addonPrice: 300,
+        addonPrice: 1000,
         includedLabel: "內含 4 次錄影",
         addonLabel: "22 次祈福皆錄影",
       },
@@ -93,13 +93,74 @@ window.SITE_CONFIG = {
     enabled: true,
     faith: "taoist",
     label: "實體廟宇祈禱",
-    templeName: "桃園慈護宮",
-    price: 100,
+    // 客人可選擇的廟宇，第一個為預設；key 會存進訂單，名稱寫入 Sheet 的「祈福地點」。
+    temples: [
+      { key: "cihu", name: "桃園慈護宮", desc: "主祀天上聖母（媽祖）" },
+      { key: "jingfu", name: "桃園景福宮", desc: "主祀開漳聖王，俗稱大廟" },
+    ],
+    price: 150,
     includesBurn: true,
     includedBurnLabel: "已含焚燒祈禱文",
     includedBurnNote: "實體廟宇祈禱已包含焚燒祈禱文的費用，不需另外加購。",
-    note: "目前僅開放道教／民間信仰，每筆訂單加收一次，已包含焚燒祈禱文的費用；改選其他信仰會取消此加購。",
+    chooseLabel: "選擇祈福廟宇",
+    note: "目前僅開放道教／民間信仰，可選擇要到哪一間廟宇祈福；每筆訂單加收一次，已包含焚燒祈禱文的費用；改選其他信仰會取消此加購。",
     method: "由一般信眾本人前往廟宇代為朗讀心願，並依方案安排焚燒祈禱文；錄影依所選配套提供。",
+  },
+
+  // 「寺廟介紹」頁（temples.html）的內容。資料整理自公開資訊，參拜時間以各廟公告為準。
+  // 每個信仰一組；comingSoon: true 時只顯示「建置中」說明。
+  templeGuide: {
+    intro:
+      "認識我們祈福時會提到的在地廟宇。本站由一般信眾代為誦念，並非廟方人員，也不代表任何寺廟或教會。",
+    sourceNote: "以上介紹整理自公開資料，開放時間與活動請以各廟宇公告為準。",
+    groups: [
+      {
+        faith: "taoist",
+        title: "道教／民間信仰",
+        temples: [
+          {
+            name: "桃園慈護宮",
+            badge: "可選擇的祈福廟宇",
+            image: "images/temples/cihu.jpg",
+            imageAlt: "桃園慈護宮正面外觀",
+            credit: "照片：Outlookxp／Wikimedia Commons（CC BY-SA 4.0）",
+            creditUrl: "https://commons.wikimedia.org/wiki/File:%E6%A1%83%E5%9C%92%E6%85%88%E8%AD%B7%E5%AE%AE%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg",
+            deity: "天上聖母（媽祖）",
+            address: "桃園市桃園區復興路 275 號",
+            paragraphs: [
+              "慈護宮是桃園區香火鼎盛的媽祖廟，現址新廟於民國 61 年動工，民國 64 年以宮殿式建築落成安座。",
+              "廟內的屋脊剪黏、三川殿石雕與正殿彩繪都很值得細看。加購「實體廟宇祈禱」並選擇慈護宮時，由服務者本人到這裡代為朗讀您的心願。",
+            ],
+          },
+          {
+            name: "桃園景福宮（大廟）",
+            badge: "可選擇的祈福廟宇",
+            image: "images/temples/jingfu.jpg",
+            imageAlt: "桃園景福宮正面外觀",
+            credit: "照片：Mnb／Wikimedia Commons（CC BY-SA 3.0）",
+            creditUrl: "https://commons.wikimedia.org/wiki/File:Taoyuan_JingFu_kung.jpg",
+            deity: "開漳聖王",
+            address: "桃園市桃園區中正路、中山路與博愛路交會口",
+            paragraphs: [
+              "景福宮是桃園老城區的信仰中心，當地人習慣稱它「大廟」，也是規模很大的開漳聖王廟。",
+              "前殿屋頂採歇山重簷的設計，讓廟宇看起來格外高大；廟前保留寬闊的廟埕，每年元月都有熱鬧的進香活動。加購「實體廟宇祈禱」並選擇景福宮時，由服務者本人到這裡代為朗讀您的心願。",
+            ],
+          },
+        ],
+      },
+      {
+        faith: "buddhist",
+        title: "佛教",
+        comingSoon: true,
+        note: "正在尋找實體配合的寺院，建置完成後會在這裡介紹。",
+      },
+      {
+        faith: "christian",
+        title: "基督教／天主教",
+        comingSoon: true,
+        note: "正在尋找實體配合的教會，建置完成後會在這裡介紹。",
+      },
+    ],
   },
 
   // 服務者的實際祈福方式，並非各宗教的通行儀軌。
@@ -108,9 +169,9 @@ window.SITE_CONFIG = {
     homeSummary:
       "未加購實體廟宇祈禱時，由一般信眾本人在家中自設的佛堂、禮拜室代為朗讀心願，並非神職人員主持；錄影依所選配套提供。",
     methods: {
-      taoist: "以觀音畫像與三炷香進行祈福。",
-      buddhist: "以佛祖畫像與一串佛珠進行祈福。",
-      christian: "以十字架與聖經進行祈福。",
+      taoist: "以媽祖畫像與三炷香進行祈福。",
+      buddhist: "以觀音或佛陀畫像與一串佛珠進行祈福。",
+      christian: "以十字架進行祈福。",
       none: "靜心朗讀心願，送上祝福。",
     },
   },
@@ -146,27 +207,27 @@ window.SITE_CONFIG = {
   wishExamples: [
     {
       label: "愛情",
-      text: "祈福人 OOO，民國 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求早日遇到真心相待、彼此珍惜的有緣人，感情順利甜蜜，圓滿幸福。",
+      text: "祈福人 OOO，農曆 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求早日遇到真心相待、彼此珍惜的有緣人，感情順利甜蜜，圓滿幸福。",
     },
     {
       label: "婚姻",
-      text: "祈福人 OOO，民國 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求夫妻同心、互相體諒，婚姻和睦美滿，家庭幸福長長久久。",
+      text: "祈福人 OOO，農曆 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求夫妻同心、互相體諒，婚姻和睦美滿，家庭幸福長長久久。",
     },
     {
       label: "子女",
-      text: "祈福人 OOO，民國 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求子女平安健康、快樂長大，學習順利，懂事孝順。",
+      text: "祈福人 OOO，農曆 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求子女平安健康、快樂長大，學習順利，懂事孝順。",
     },
     {
       label: "學業",
-      text: "祈福人 OOO，民國 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求讀書專心、思緒清楚，考試順利，金榜題名。",
+      text: "祈福人 OOO，農曆 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求讀書專心、思緒清楚，考試順利，金榜題名。",
     },
     {
       label: "職場",
-      text: "祈福人 OOO，民國 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求工作順利、貴人相助，年年升官發財，財源廣進。",
+      text: "祈福人 OOO，農曆 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求工作順利、貴人相助，年年升官發財，財源廣進。",
     },
     {
       label: "健康",
-      text: "祈福人 OOO，民國 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求身體健康、無病無痛，睡得好、吃得下，每天都有精神。",
+      text: "祈福人 OOO，農曆 OO 年 O 月 O 日 O 時生，現居 OO 縣市。\n祈求身體健康、無病無痛，睡得好、吃得下，每天都有精神。",
     },
   ],
 
@@ -199,7 +260,7 @@ window.SITE_CONFIG = {
     // 之後申請好綠界收款連結，可以把連結填在這裡（每個方案一個），留空就不顯示。
     // 鍵的格式：方案_是否焚燒祈禱文，例如 "single_burn"、"single_noburn"、"week_burn"
     // 加購廟宇時鍵後接 _temple；有超字費再接 _text金額；加購錄影再接 _video金額。
-    // 例如 month_burn_temple_text20_video300，只使用完整符合訂單加購的連結。
+    // 例如 month_burn_temple_text20_video1000，只使用完整符合訂單加購的連結。
     // 只有完整符合加購與超字費的連結才會顯示，避免付到較低金額。
     ecpayLinks: {},
   },
