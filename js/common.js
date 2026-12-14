@@ -7,6 +7,13 @@
   (function () {
     var A = C.analytics;
     if (!A || !A.tagId || (A.hosts || []).indexOf(location.hostname) === -1) return;
+    // 本機不追蹤：網址加 ?ga_off=1 後，這個瀏覽器之後都不送 GA；?ga_off=0 恢復。用來排除站長自己的瀏覽。
+    try {
+      var off = new URLSearchParams(location.search).get("ga_off");
+      if (off === "1") localStorage.setItem("wv_ga_off", "1");
+      else if (off === "0") localStorage.removeItem("wv_ga_off");
+      if (localStorage.getItem("wv_ga_off") === "1") return;
+    } catch (e) {}
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () {
       window.dataLayer.push(arguments);
