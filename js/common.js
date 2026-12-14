@@ -2,6 +2,41 @@
 (function () {
   var C = window.SITE_CONFIG;
 
+  // Google 代碼（GA4 gtag.js）：只在 config.js analytics.hosts 的正式網域載入。
+  // 不得把祈福文、Email、LINE ID 等個資送進 GA，只送方案、金額、訂單編號。
+  (function () {
+    var A = C.analytics;
+    if (!A || !A.tagId || (A.hosts || []).indexOf(location.hostname) === -1) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", A.tagId);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(A.tagId);
+    document.head.appendChild(s);
+  })();
+
+  // 送出 GA 事件；未載入 Google 代碼（本機、tagId 空白、被擋廣告擋掉）時不做任何事。
+  window.track = function (name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  };
+  // 送出事件後再換頁：等 GA 回應，最多約 1 秒，避免換頁太快事件沒送出。
+  window.trackThen = function (name, params, next) {
+    if (typeof window.gtag !== "function") return next();
+    var called = false;
+    function go() {
+      if (called) return;
+      called = true;
+      next();
+    }
+    var p = Object.assign({}, params || {}, { event_callback: go, event_timeout: 800 });
+    window.gtag("event", name, p);
+    setTimeout(go, 1000);
+  };
+
   window.formatMoney = function (n) {
     return C.currency + " " + Number(n).toLocaleString("zh-TW");
   };
@@ -107,6 +142,20 @@
       v.src = iv.src;
       if (iv.poster) v.poster = iv.poster;
       el.hidden = false;
+      var played = false;
+      v.addEventListener("play", function () {
+        if (played) return;
+        played = true;
+        track("intro_video_play");
+      });
+    });
+    // 聯繫管道點擊（LINE 加好友、Email），不送出 Email 位址等個資。
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (/^mailto:/i.test(href)) track("contact_email", { page: page });
+      else if (/lin\.ee|line\.me/i.test(href)) track("contact_line", { page: page });
     });
     document.querySelectorAll("[data-disclaimer]").forEach(function (el) {
       el.textContent = C.disclaimer;

@@ -319,7 +319,9 @@
       };
       // 用 sessionStorage 傳到下一頁（不放網址，避免心願內容出現在網址或瀏覽紀錄）
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(order));
-      window.location.href = "preview.html";
+      trackThen("wish_written", { plan: order.period, faith: order.faith }, function () {
+        window.location.href = "preview.html";
+      });
     });
   });
 })();

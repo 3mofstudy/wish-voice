@@ -56,6 +56,8 @@
 
     $("order-view").style.display = "block";
     $("order-no").textContent = order.orderNo;
+    // GA：進入報價付款頁（尚未送單才記，重新整理已送出的訂單不重複記）
+    if (!order.submitted) track("begin_checkout", { currency: "TWD", value: q.total, plan: order.period });
 
     // 報價明細
     $("quote-lines").innerHTML =
@@ -376,6 +378,15 @@
             throw err;
           }
           order.submitted = true;
+          order.total = q.total;
+          // GA 主要轉換：訂單成功送出（只送訂單編號、方案、金額，不送 Email 與祈福文）
+          track("generate_lead", {
+            currency: "TWD",
+            value: q.total,
+            transaction_id: order.orderNo,
+            plan: order.period,
+            faith: order.faith,
+          });
           confirmed();
         })
         .catch(function (err) {

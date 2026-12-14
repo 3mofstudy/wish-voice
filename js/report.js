@@ -75,6 +75,10 @@
             saved.jkoPayPayer = jkoPayPayer;
             sessionStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
           }
+          // GA：客人回報已付款（同一分頁有訂單草稿時才帶得到金額）
+          var params = { currency: "TWD", transaction_id: orderNo };
+          if (saved && saved.orderNo === orderNo && saved.total) params.value = saved.total;
+          track("purchase", params);
           form.hidden = true;
           $("report-done").hidden = false;
           window.scrollTo(0, 0);

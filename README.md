@@ -2,7 +2,7 @@
 
 > 本專案由 Codex 與 Claude Code 共同開發。AI 修改前請先讀 `CLAUDE.md`／`AGENTS.md` 與 `CHANGELOG.md`。
 
-靜態網站（HTML／CSS／JS），放在 GitHub Pages：https://3mofstudy.github.io/wish-voice/ 。訂單由 Google Apps Script 寫入 Google Sheet（後端程式不放在這個 repo）。
+靜態網站（HTML／CSS／JS），放在 GitHub Pages，正式網址：https://3mofstudy.app/wish-voice/ 。訂單由 Google Apps Script 寫入 Google Sheet（後端程式不放在這個 repo）。
 
 ## 頁面
 | 檔案 | 內容 |

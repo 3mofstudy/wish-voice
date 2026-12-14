@@ -87,7 +87,9 @@
       order.agreed = true;
       if (!order.orderNo) order.orderNo = makeOrderNo();
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(order));
-      window.location.href = "result.html";
+      trackThen("prayer_confirmed", { plan: order.period, value: q.total, currency: "TWD" }, function () {
+        window.location.href = "result.html";
+      });
     });
     $("agree").addEventListener("change", function () {
       $("err-agree").classList.toggle("show", !$("agree").checked);
